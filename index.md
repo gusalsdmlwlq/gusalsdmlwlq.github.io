@@ -153,7 +153,9 @@ title: Portfolio - Hyunmin Jeon
           <em>AI Agent</em><em>RAG</em><em>Knowledge Graph</em><em>Graph RAG</em><em>NLP</em><em>Python</em><em>GCP</em>
         </div>
         <ul class="list-tight">
-          <li>사내 Agentic RAG 시스템 개발</li>
+          <li>사내 Agentic RAG 시스템 개발 및 운영</li>
+          <li>부서별 RAG Agent로 질문을 라우팅하고 답변을 교차 검증하는 오케스트레이터와 문서 권한 기반 검색 제어 개발</li>
+          <li>Agent 기반 답변 진단·운영 자동화와 AI 코드 리뷰·평가 체계 구축</li>
           <li>Knowledge Graph 기반 RAG Agent 개발</li>
           <li>데이터 분석 및 보고서 작성 Agent 개발</li>
           <li>게임 가이드 챗봇 개발</li>
