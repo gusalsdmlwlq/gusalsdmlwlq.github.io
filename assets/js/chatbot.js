@@ -38,18 +38,14 @@
     const popup = document.createElement('div');
     popup.id = 'pm-chat-popup';
     popup.setAttribute('role', 'dialog');
-    popup.setAttribute('aria-label', 'Portfolio Assistant');
+    popup.setAttribute('aria-label', '포트폴리오 어시스턴트');
     popup.setAttribute('aria-modal', 'true');
     popup.innerHTML = `
       <div id="pm-chat-header">
-        <div id="pm-chat-avatar">🤖</div>
+        <div id="pm-chat-avatar"><img src="${FAB_ICON}" alt="" width="30" height="30" /></div>
         <div>
-          <div id="pm-chat-title">Portfolio Assistant</div>
+          <div id="pm-chat-title">포트폴리오 어시스턴트</div>
           <div id="pm-chat-subtitle">무엇이든 물어보세요</div>
-        </div>
-        <div id="pm-admin-wrap">
-          <input type="password" id="pm-admin-key" placeholder="Admin 키" autocomplete="off" spellcheck="false" aria-label="Admin 시크릿 키 입력" />
-          <span id="pm-admin-badge" class="pm-hidden">Admin</span>
         </div>
         <button id="pm-chat-close" aria-label="챗봇 닫기">✕</button>
       </div>
@@ -152,7 +148,7 @@
     try {
       const res = await fetch(`${API_BASE}/ask/stream`, {
         method: 'POST',
-        headers: getAuthHeaders(),
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ session_id: sessionId, question, top_k: 5 }),
         signal,
       });
@@ -216,15 +212,6 @@
     }
   }
 
-  /* ── Admin key helpers ── */
-  function getAuthHeaders() {
-    const adminKeyEl = document.getElementById('pm-admin-key');
-    const secret = adminKeyEl ? adminKeyEl.value.trim() : '';
-    const h = { 'Content-Type': 'application/json' };
-    if (secret) h['Authorization'] = `Bearer ${secret}`;
-    return h;
-  }
-
   /* ── Init ── */
   function init() {
     loadMarked();
@@ -235,14 +222,6 @@
     const send = popup.querySelector('#pm-chat-send');
     const close = popup.querySelector('#pm-chat-close');
 
-    // Admin key badge toggle
-    const adminKeyEl = popup.querySelector('#pm-admin-key');
-    const adminBadgeEl = popup.querySelector('#pm-admin-badge');
-    adminKeyEl.addEventListener('input', () => {
-      const has = adminKeyEl.value.length > 0;
-      adminKeyEl.classList.toggle('pm-admin-key-active', has);
-      adminBadgeEl.classList.toggle('pm-hidden', !has);
-    });
     let welcomed = false;
     let abortCtrl = null;
 
