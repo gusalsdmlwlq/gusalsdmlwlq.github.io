@@ -66,8 +66,9 @@ title: Portfolio - Hyunmin Jeon
         </div>
         <br>
         <div class="stack">
-          <span>LLM</span><span>RAG</span><span>Prompt Engineering</span>
+          <span>LLM</span><span>RAG</span><span>Agentic RAG</span><span>Prompt Engineering</span>
           <span>Generative Agent</span><span>Multi-Agent Orchestration</span>
+          <span>AgentOps</span><span>Agentic Engineering</span>
           <span>Knowledge Graph</span><span>Graph RAG</span>
           <span>NLP</span><span>Task-oriented Dialogue System</span>
           <span>MCP</span>
@@ -150,7 +151,7 @@ title: Portfolio - Hyunmin Jeon
           <div class="meta">2023.12 ~ Current</div>
         </div>
         <div class="pills">
-          <em>AI Agent</em><em>RAG</em><em>Knowledge Graph</em><em>Graph RAG</em><em>NLP</em><em>Python</em><em>GCP</em>
+          <em>AI Agent</em><em>RAG</em><em>Agentic RAG</em><em>Multi-Agent Orchestration</em><em>AgentOps</em><em>Agentic Engineering</em><em>Knowledge Graph</em><em>Graph RAG</em><em>NLP</em><em>Python</em><em>GCP</em>
         </div>
         <ul class="list-tight">
           <li>사내 Agentic RAG 시스템 개발 및 운영</li>
