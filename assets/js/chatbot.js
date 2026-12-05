@@ -1,4 +1,7 @@
 (() => {
+  // 아이콘 경로는 이 스크립트의 위치에서 구한다 (assets/js → assets/images).
+  const SCRIPT_SRC = (document.currentScript && document.currentScript.src) || '';
+  const FAB_ICON = SCRIPT_SRC ? new URL('../images/chat-assistant.png', SCRIPT_SRC).href : '/assets/images/chat-assistant.png';
   const API_BASE = window.__PM_CHAT_API_BASE__ || 'https://portfolio.jhm9507.com'; // ← replace before deploy
 
   /* ── marked.js (CDN, async) ── */
@@ -21,8 +24,16 @@
   function buildDOM() {
     const fab = document.createElement('button');
     fab.id = 'pm-chat-fab';
-    fab.setAttribute('aria-label', 'Portfolio Assistant 열기');
-    fab.textContent = '💬';
+    fab.type = 'button';
+    fab.setAttribute('aria-label', '포트폴리오 어시스턴트 열기');
+    fab.setAttribute('aria-expanded', 'false');
+    fab.innerHTML = `
+      <img class="pm-fab-icon" src="${FAB_ICON}" alt="" width="48" height="48" />
+      <span class="pm-fab-text">
+        <span class="pm-fab-kicker">포트폴리오 어시스턴트</span>
+        <span class="pm-fab-title">포트폴리오에 대해 물어보기</span>
+      </span>
+    `;
 
     const popup = document.createElement('div');
     popup.id = 'pm-chat-popup';
